@@ -1,36 +1,112 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# 🛍️ NextMart - Next.js E-Commerce Store 
 
-## Getting Started
+A modern and feature-rich e-commerce web application built with **Next.js 15 (App Router)**, **NextAuth.js** for authentication, and **MongoDB** as the database.  
+The app includes public product pages and a protected dashboard where authenticated users can manage products.
 
-First, run the development server:
+---
+
+## 🚀 Features
+
+### Public Pages
+- 🏠 Landing page with **Navbar**, **Hero section**, **Featured products**, and **Footer**.
+- 🛒 Products list page (`/products`) to browse all available products.
+- 📄 Product details page (`/products/[id]`) for full product information.
+- 🔍 Responsive product cards with hover effects, smooth zoom-in, and **"View Details"** button.
+- No login required to explore products.
+
+### Authentication
+- 🔑 **NextAuth.js** integration for login via **Google OAuth** or **email/password credentials**.
+- After login, users are redirected to `/dashboard`.
+- Logout option available in Navbar.
+- Authentication-protected routes — only logged-in users can access the dashboard.
+
+### Dashboard (Protected)
+- ➕ Add new products (`/dashboard/add-product`) with name, description, price, brand, size, and color.
+- ✏️ Update or ❌ Delete products (`/dashboard/manage-products`).
+- 📊 Sidebar-based **Dashboard UI** with navigation.
+- 📱 Fully responsive with mobile sidebar toggle.
+
+### Extra Enhancements
+- 🌗 **Light/Dark mode toggle**.
+- ✅ Toasts for success/error messages.
+- ⏳ Loading states during API calls.
+- Clean **DaisyUI + TailwindCSS** components for styling.
+
+---
+
+## 🛠 Technologies Used
+- **Next.js 15 (App Router)**
+- **NextAuth.js** (Google & Credentials Authentication)
+- **MongoDB with Mongoose** (Database)
+- **React** (Frontend logic)
+- **Tailwind CSS + DaisyUI** (Styling)
+- **React Icons** (UI icons)
+- **Vercel** (Deployment)
+
+---
+
+## 📁 Folder Structure
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+app/
+├─ (mainlayout)/
+│  ├─ layout.js           # Layout with Navbar & Footer
+│  ├─ page.js             # Landing page
+│  ├─ products/
+│  │  ├─ page.js          # Products list
+│  │  └─ [id]/page.js     # Product details
+│  
+│
+├─ (authlayout)/
+│  ├─ layout.js           # Home page layout 
+││ ├─ login/
+│  │  ├─ page.js          # login page
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+├─ (dashboard)/
+│  ├─ layout.js           # Dashboard layout with sidebar
+│  ├─ page.js             # Dashboard home
+│  ├─ add-product/page.js # Add product form
+│  
+│
+├─ api/
+│  ├─ auth/[...nextauth]/route.js  # NextAuth config
+│  └─ products/
+│     ├─ route.js         # GET all, POST new product
+│
+components/
+├─ Navbar.js
+├─ Footer.js
+├─ ThemeToggle.js
+├─ ProductCard.js
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+lib/
+└─ mongodb.js             # MongoDB connection
 
-## Learn More
 
-To learn more about Next.js, take a look at the following resources:
+| Route                        | Description            | Auth      |
+| ---------------------------- | ---------------------- | --------- |
+| `/`                          | Landing page           | Public    |
+| `/products`                  | Product list           | Public    |
+| `/products/[id]`             | Product details        | Public    |
+| `/login`                     | Login/Register page    | Public    |
+| `/dashboard`                 | Dashboard home         | Protected |
+| `/dashboard/add-product`     | Add new product        | Protected |
+| `/dashboard/manage-products` | Update/Delete products | Protected |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+📌 Notes
 
-## Deploy on Vercel
+Only authenticated users can access /dashboard/* routes. Others are redirected to /login.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+MongoDB is the primary database.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Login, Error and 404 pages do not display Navbar/Footer for a cleaner experience.
+
+Product cards have hover animations for eye-catching UI.
+
+
+🌐 Live Demo
+
+🔗 Deployed on Vercel
+
