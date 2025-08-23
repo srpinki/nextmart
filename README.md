@@ -1,5 +1,10 @@
 # 🛍️ NextMart - Next.js E-Commerce Store 
 
+🌐 [Live Demo](https://nextmart-roan.vercel.app/)
+
+🔗 Deployed on [Vercel](https://vercel.com)
+
+
 A modern and feature-rich e-commerce web application built with **Next.js 15 (App Router)**, **NextAuth.js** for authentication, and **MongoDB** as the database.  
 The app includes public product pages and a protected dashboard where authenticated users can manage products.
 
@@ -106,7 +111,5 @@ Login, Error and 404 pages do not display Navbar/Footer for a cleaner experience
 Product cards have hover animations for eye-catching UI.
 
 
-🌐 Live Demo
 
-🔗 Deployed on Vercel
 
