@@ -54,12 +54,6 @@ export default function DashboardLayout({ children }) {
             icon={<FaPlus />}
             onClick={() => setIsSidebarOpen(false)}
           />
-          <NavItem
-            href="/dashboard/update-delete"
-            label="Update / Delete"
-            icon={<FaTrashAlt />}
-            onClick={() => setIsSidebarOpen(false)}
-          />
         </nav>
       </aside>
 
