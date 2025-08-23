@@ -14,7 +14,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className=" bg-background text-foreground">
+      <body className=" bg-background text-foreground"  cz-shortcut-listen="true">
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
           <Navbar />
           <main className="max-w-7xl mx-auto px-6 py-10">{children}</main>

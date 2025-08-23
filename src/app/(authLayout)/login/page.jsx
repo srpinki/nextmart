@@ -29,7 +29,7 @@ export default function LoginPage() {
     setIsLoading(false);
 
     if (res?.error) {
-      alert(res.error); // simple error handling (can improve with toast)
+      alert(res.error); 
     } else {
       router.push("/products");
     }
