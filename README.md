@@ -92,7 +92,7 @@ lib/
 | `/login`                     | Login/Register page    | Public    |
 | `/dashboard`                 | Dashboard home         | Protected |
 | `/dashboard/add-product`     | Add new product        | Protected |
-| `/dashboard/manage-products` | Update/Delete products | Protected |
+
 
 
 📌 Notes
