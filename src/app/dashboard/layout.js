@@ -20,7 +20,7 @@ export default function DashboardLayout({ children }) {
       {/* Sidebar */}
       <aside
         className={`
-          fixed top-0 left-0 h-full bg-gray-900 text-white p-6 space-y-6 z-50
+          fixed top-0 left-0 h-full bg-[#020817] text-white p-6 space-y-6 z-50
           w-64 transform transition-transform duration-300 ease-in-out
           ${isSidebarOpen ? "translate-x-0" : "-translate-x-full"}
           md:translate-x-0 md:static md:flex-shrink-0

@@ -4,15 +4,11 @@
   :root {
     --background: #ffffff;
     --foreground: #171717;
-    --primary: #2563eb; /* blue-600 */
-    --secondary: #9333ea; /* purple-600 */
   }
 
   .dark {
     --background: #020817;
     --foreground: #ededed;
-    --primary: #3b82f6;   
-    --secondary: #a855f7;
   }
 
   body {

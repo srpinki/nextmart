@@ -98,7 +98,7 @@ export default function LoginPage() {
         </form>
 
         {/* Divider */}
-        <div className="divider text-white">or</div>
+        <div className="divider text-gray-300">or</div>
 
         {/* Google Button */}
         <button

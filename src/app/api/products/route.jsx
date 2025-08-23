@@ -18,7 +18,10 @@ export async function GET() {
     return NextResponse.json(products);
   } catch (err) {
     console.error("GET /api/products error:", err);
-    return NextResponse.json({ ok: false, error: err.message }, { status: 500 });
+    return NextResponse.json(
+      { ok: false, error: err.message },
+      { status: 500 }
+    );
   }
 }
 
@@ -27,21 +30,38 @@ export async function POST(req) {
     const body = await req.json();
 
     if (!body.name) {
-      return NextResponse.json({ error: "Product name is required" }, { status: 400 });
+      return NextResponse.json(
+        { error: "Product name is required" },
+        { status: 400 }
+      );
     }
 
     const client = await clientPromise;
     const db = client.db(process.env.MONGODB_DB || "NextMart");
 
+    const { name, price, description, category, stock, image, color, size, brand } = body;
+
     const result = await db.collection("products").insertOne({
-      name: body.name,
-      price: body.price ?? 0,
+      name,
+      price: price ?? 0,
+      description,
+      category,
+      stock,
+      image,
+      color,
+      size,
       createdAt: new Date(),
     });
 
-    return NextResponse.json({ insertedId: result.insertedId }, { status: 201 });
+    return NextResponse.json(
+      { insertedId: result.insertedId },
+      { status: 201 }
+    );
   } catch (err) {
     console.error("POST /api/products error:", err);
-    return NextResponse.json({ ok: false, error: err.message }, { status: 500 });
+    return NextResponse.json(
+      { ok: false, error: err.message },
+      { status: 500 }
+    );
   }
 }
